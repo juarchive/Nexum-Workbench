@@ -2,6 +2,9 @@ package io.github.nexum.workbench;
 
 import android.test.ActivityInstrumentationTestCase2;
 import android.graphics.Bitmap;
+import android.os.ParcelFileDescriptor;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
@@ -32,6 +35,17 @@ public class WorkspaceTest extends ActivityInstrumentationTestCase2<MainActivity
         Bitmap image=getInstrumentation().getUiAutomation().takeScreenshot(); assertNotNull(image);
         File path=new File(getActivity().getExternalFilesDir(null),name+".png");
         try(FileOutputStream stream=new FileOutputStream(path)) { image.compress(Bitmap.CompressFormat.PNG,100,stream); }
+        // The Android Gradle plugin uninstalls the tested app after the suite,
+        // deleting its external-files directory. Preserve evidence as shell user.
+        String command="mkdir -p /sdcard/Download/Nexum-validation && cp " +
+                path.getAbsolutePath() + " /sdcard/Download/Nexum-validation/" + name + ".png && echo COPIED";
+        try(InputStream stream=new ParcelFileDescriptor.AutoCloseInputStream(
+                getInstrumentation().getUiAutomation().executeShellCommand(command))) {
+            java.io.ByteArrayOutputStream response=new java.io.ByteArrayOutputStream();
+            byte[] buffer=new byte[1024]; int count;
+            while((count=stream.read(buffer))!=-1) response.write(buffer,0,count);
+            assertTrue("Screenshot must survive package cleanup",response.toString("UTF-8").contains("COPIED"));
+        }
     }
     public void testCalculateInvalidateAndOpenNotebook() throws Exception {
         View tool=await("Massa molar"); screenshot("home");

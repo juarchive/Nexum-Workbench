@@ -53,18 +53,34 @@ def analyze_spectrum(x,y,baseline="none",prominence=.05,lower=None,upper=None):
 def calibration(x,y,sample):
     x,y=xy_data(x,y,minimum=4);sample=float(sample)
     if not math.isfinite(sample):raise ValueError("Sinal da amostra deve ser finito.")
-    design=np.column_stack((x,np.ones(len(x))))
-    beta=np.linalg.lstsq(design,y,rcond=None)[0];slope,intercept=beta
-    if abs(slope)<1e-12:raise ValueError("Inclinação insuficiente para determinar concentração.")
-    fitted=design@beta;res=y-fitted;s2=float(res@res/(len(x)-2))
-    covariance=s2*np.linalg.inv(design.T@design)
-    estimate=float((sample-intercept)/slope)
+    # Center and scale before fitting. Normal equations in raw x lose rank
+    # when a small calibration interval has a large offset (e.g. timestamps).
+    span=float(x[-1]-x[0])
+    if not math.isfinite(span) or span<=0:
+        raise ValueError("Intervalo de calibração fora do domínio numérico.")
+    origin=float(x[0]+span/2)
+    z=(x-origin)/span
+    zm=float(z.mean()); ym=float(y.mean()); dz=z-zm
+    ss=float(dz@dz)
+    scaled_slope=float(dz@(y-ym)/ss)
+    slope=scaled_slope/span
+    if not math.isfinite(slope) or slope==0:
+        raise ValueError("Inclinação insuficiente para determinar concentração.")
+    center=float(origin+span*zm)
+    intercept=float(ym-slope*center)
+    fitted=ym+scaled_slope*dz;res=y-fitted;s2=float(res@res/(len(x)-2))
+    relative=(sample-ym)/scaled_slope
+    estimate=float(center+span*relative)
     # First-order inverse prediction, one unknown reading, homoscedastic residuals.
-    u=math.sqrt(max(0,s2/(slope*slope)*(1+1/len(x)+(estimate-x.mean())**2/np.sum((x-x.mean())**2))))
-    return {"slope":float(slope),"intercept":float(intercept),"estimate":estimate,"u":u,
-            "slope_u":float(math.sqrt(covariance[0,0])),"fitted":fitted,"residuals":res,
+    residual_sd=math.sqrt(max(0,s2))
+    u=residual_sd/abs(slope)*math.sqrt(1+1/len(x)+relative**2/ss)
+    slope_u=residual_sd/(span*math.sqrt(ss))
+    if not np.isfinite([intercept,estimate,u,slope_u]).all():
+        raise ValueError("Resultado de calibração fora do domínio numérico.")
+    return {"slope":float(slope),"intercept":intercept,"estimate":estimate,"u":u,
+            "slope_u":slope_u,"fitted":fitted,"residuals":res,
             "extrapolation":not x.min()<=estimate<=x.max(),
-            "method":"Mínimos quadrados ordinários; x sem incerteza, resíduos independentes homocedásticos; u padrão (k=1), uma leitura da amostra."}
+            "method":"Mínimos quadrados ordinários com eixo centrado e escalado; x sem incerteza, resíduos independentes homocedásticos; u padrão (k=1), uma leitura da amostra."}
 
 def kinetic_curve(t,c0,k,order):
     t=np.asarray(t,dtype=float)

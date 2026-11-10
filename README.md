@@ -20,6 +20,8 @@ A publicação dos instaladores é bloqueada até que o pipeline científico e o
 
 **[Releases](https://github.com/juarchive/Nexum-Workbench/releases)** · **[Licenciamento comercial](COMMERCIAL.md)** · **[Suporte](SUPPORT.md)** · **[Segurança](SECURITY.md)**
 
+**Baixou o projeto em ZIP? Comece por [COMECE-AQUI.md](COMECE-AQUI.md).** O pacote inclui desktop, cliente Android, testes e exemplos.
+
 ## Capacidades principais
 
 | Área | O que o Nexum oferece |
@@ -120,4 +122,4 @@ O editor molecular simplificado não preserva todos os casos de estereoquímica,
 
 ## Reconstrução
 
-[Plano e critérios de aceitação](docs/development/workbench-rebuild.md). O rebuild inclui interface com paisagem e vidro, correções numéricas, busca por relevância e registro de cálculos no projeto com exportação HTML. A suíte local passou em 290 testes com GTK no Linux. A comparação com medições experimentais e os instaladores nativos deste repositório ainda estão em validação.
+[Plano e critérios de aceitação](docs/development/workbench-rebuild.md). O rebuild inclui interface com paisagem e vidro, correções numéricas, busca por relevância e registro de cálculos no projeto com exportação HTML. Consulte o [estado da entrega](docs/development/delivery-status.md) para a execução mais recente e os limites verificados. A comparação com medições experimentais permanece separada dos testes numéricos.

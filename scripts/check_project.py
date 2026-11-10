@@ -11,7 +11,7 @@ from nexum.identity import APP_ID, VERSION
 
 errors = []
 for path in root.rglob("*.md"):
-    if any(part in ("build", "dist", ".venv") for part in path.relative_to(root).parts):
+    if any(part in ("build", "dist") or (part.startswith(".") and part != ".github") for part in path.relative_to(root).parts):
         continue
     for target in re.findall(r"\]\(([^)]+)\)", path.read_text(encoding="utf-8")):
         if "://" in target or target.startswith(("#", "mailto:")):

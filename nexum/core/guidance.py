@@ -55,6 +55,43 @@ INTERPRET = {
 'decay': 'Tempo e meia-vida devem usar a mesma unidade.',
 'real': 'Os parâmetros a e b precisam corresponder à equação escolhida e às unidades usadas.',
 }
+INTERPRET.update({
+'molar': 'A massa molar soma as massas atômicas de todos os átomos, incluindo a água de hidratação. A unidade é g/mol; não é a massa monoisotópica de um espectro.',
+'balance': 'Os coeficientes conservam cada elemento. Balancear não demonstra que a reação ocorre, nem sua velocidade ou rendimento.',
+'stoichiometry': 'O resultado pressupõe que o reagente informado é limitante e os demais estão disponíveis. O rendimento multiplica a massa teórica.',
+'empirical': 'A fórmula empírica é uma razão inteira aproximada. Compare a composição reconstruída e a massa molar com a incerteza dos dados.',
+'reaction': 'ΔG negativo favorece o sentido direto nas condições do modelo. K não informa velocidade e depende do estado padrão escolhido.',
+'hess': 'Inverter uma etapa troca o sinal de ΔH; multiplicar seus coeficientes multiplica ΔH. Confira se as etapas somadas representam a reação pretendida.',
+'clapeyron': 'P₂ tem a mesma unidade de P₁. Extrapolar para longe das temperaturas informadas pode invalidar a hipótese de entalpia constante.',
+'arrhenius': 'k₂ tem a mesma unidade de k₁. Uma mudança de mecanismo ou de fase impede extrapolação simples pela mesma energia de ativação.',
+'concentration': 'Use o volume final da solução, e não o volume de solvente adicionado. A massa molar deve corresponder à forma química pesada.',
+'dilution': 'V₂ é o volume final. A diferença V₂−V₁ é uma estimativa do solvente a adicionar quando os volumes podem ser tratados como aditivos.',
+'colligative': 'Elevação e depressão são diferenças de temperatura positivas. Molalidade usa massa de solvente; osmose usa molaridade da solução.',
+'constants': 'Δn é a soma dos coeficientes gasosos dos produtos menos a dos reagentes. Estados padrão e unidades precisam ser consistentes.',
+'ice': 'As concentrações finais devem ser não negativas e satisfazer [C]/([A][B]) = Kc no modelo A+B⇌C.',
+'buffer': 'O balanço inclui dissociação e água. A expressão de Henderson–Hasselbalch é uma aproximação; o pH não informa sozinho a capacidade tampão.',
+'titration': 'O marcador de equivalência representa igualdade estequiométrica. O pH na equivalência de ácido fraco não é necessariamente 7.',
+'speciation': 'As frações de HA e A⁻ somam 1. No pH=pKa, as frações são iguais no modelo ideal monoprótico.',
+'faraday': 'A massa depende da carga total I×t, do número de elétrons e da eficiência faradaica. Correntes paralelas reduzem a massa real.',
+'configuration': 'A ocupação é uma referência de átomo ou íon isolado; não determina automaticamente ligações, estado de spin ou espectro de um composto.',
+'photon': 'A energia exibida é por fóton. Para converter em energia molar, multiplique pelo número de Avogadro.',
+'photoelectric': 'A emissão exige energia do fóton maior que a função trabalho. Intensidade luminosa não substitui essa condição de energia.',
+'bohr': 'n inicial maior que n final representa emissão; o inverso representa absorção. O modelo é aplicável a espécies de um elétron.',
+'beer': 'A absorbância é adimensional e T=10^(−A). Uma reta simulada não comprova a linearidade do seu instrumento.',
+'lattice': 'A densidade usa a ocupação ideal SC, BCC ou FCC. Defeitos, composição e estrutura real podem alterar a densidade medida.',
+'nuclear': 'A transformação conserva formalmente A e Z. Isso não estabelece estabilidade, probabilidade ou energia de decaimento.',
+'ethanol': 'A produção é um balanço ideal em equivalente de glicose. Composição real, subprodutos e perdas exigem um balanço experimental.',
+'brix': 'O balanço supõe sólidos conservados. °Brix de misturas não açucaradas é uma indicação refratométrica, não uma fração universal de açúcar.',
+'titration_derivatives': 'O extremo da derivada estima a equivalência. Ruído, espaçamento e resolução volumétrica influenciam essa estimativa.',
+'combustion': 'Confira o balanço de C, H e O. Combustão completa e composição ideal do ar não representam poluentes ou cinética de uma chama real.',
+'reactor': 'O volume depende do modelo ideal de mistura e da lei cinética. A conversão desejada deve estar dentro do domínio físico.',
+'spectral_units': 'Comprimento de onda e número de onda são inversos. Uma conversão do eixo não transforma automaticamente a densidade de intensidade.',
+'mass_spectrum': 'A relação m/z depende da carga e da espécie especificada. Massa molar média e massa monoisotópica têm significados diferentes.',
+'pipe_loss': 'A queda de pressão refere-se ao atrito no trecho modelado. Acessórios, diferenças de altura e bombas precisam de termos adicionais.',
+'exchanger': 'A potência usa a diferença média logarítmica e o produto UA. Confira o arranjo de escoamento e a consistência das temperaturas.',
+'chromatography': 'A resolução usa larguras na linha de base, não larguras à meia altura. Picos assimétricos exigem cuidado adicional.',
+})
+
 def guide(tool_id):
     from .registry import TOOLS, TOOL_SCOPE
     tool = next((t for t in TOOLS if t[0] == tool_id), None)

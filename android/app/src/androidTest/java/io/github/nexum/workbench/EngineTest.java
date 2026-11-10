@@ -1,12 +1,17 @@
 package io.github.nexum.workbench;
 import android.test.InstrumentationTestCase;
 import com.chaquo.python.Python;
-import com.chaquo.python.android.AndroidPlatform;
 import org.json.*;
 
 public class EngineTest extends InstrumentationTestCase {
+    @Override protected void setUp() throws Exception {
+        super.setUp();
+        // PyApplication owns initialization on the main thread. Wait for its
+        // onCreate to finish before using Python from the instrumentation thread.
+        getInstrumentation().waitForIdleSync();
+        assertTrue("PyApplication must initialize the shared runtime", Python.isStarted());
+    }
     public void testPackagedEngineRunsEveryCatalogExample() throws Exception {
-        if (!Python.isStarted()) Python.start(new AndroidPlatform(getInstrumentation().getTargetContext()));
         com.chaquo.python.PyObject engine=Python.getInstance().getModule("nexum.core.portable");
         JSONObject listing=new JSONObject(engine.callAttr("dispatch","{\"operation\":\"catalog\"}").toString());
         assertTrue(listing.getBoolean("ok"));
@@ -20,7 +25,6 @@ public class EngineTest extends InstrumentationTestCase {
         }
     }
     public void testKnownDilutionReference() throws Exception {
-        if (!Python.isStarted()) Python.start(new AndroidPlatform(getInstrumentation().getTargetContext()));
         String request="{\"operation\":\"calculate\",\"tool\":\"dilution\",\"inputs\":{\"c1\":\"1\",\"v1_ml\":\"10\",\"c2\":\"0.1\"}}";
         JSONObject response=new JSONObject(Python.getInstance().getModule("nexum.core.portable").callAttr("dispatch",request).toString());
         assertTrue(response.getBoolean("ok"));

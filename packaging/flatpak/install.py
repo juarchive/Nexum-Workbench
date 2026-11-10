@@ -17,6 +17,6 @@ with zipfile.ZipFile(target/'nexum.zip','w',zipfile.ZIP_DEFLATED) as archive:
             archive.write(path,path.relative_to(stage))
     archive.write('nexum/assets/logo.svg','nexum/assets/logo.svg')
     archive.write('nexum/assets/nexum-analysis-symbolic.svg','nexum/assets/nexum-analysis-symbolic.svg')
-    archive.write('nexum/assets/skyline-dusk.svg','nexum/assets/skyline-dusk.svg')
+    archive.write('nexum/assets/skyline-dusk.png','nexum/assets/skyline-dusk.png')
 shutil.copyfile('LICENSE',target/'LICENSE')
 shutil.copyfile('WHEELS.sha256',target/'WHEELS.sha256')

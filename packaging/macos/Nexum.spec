@@ -13,7 +13,7 @@ if arch not in ('arm64','x86_64'):raise SystemExit('Unsupported Mac architecture
 rd_data,rd_bins,rd_hidden=collect_all('rdkit')
 ge_data,ge_bins,ge_hidden=collect_all('gemmi')
 a=Analysis([str(root/'packaging/desktop_entry.py')],pathex=[str(root)],
-    datas=rd_data+ge_data+[(str(root/'nexum/assets/logo.svg'),'nexum/assets'),(str(root/'nexum/assets/nexum-analysis-symbolic.svg'),'nexum/assets'), (str(root/'nexum/assets/skyline-dusk.svg'),'nexum/assets'),(str(root/'LICENSE'),'.')],
+    datas=rd_data+ge_data+[(str(root/'nexum/assets/logo.svg'),'nexum/assets'),(str(root/'nexum/assets/nexum-analysis-symbolic.svg'),'nexum/assets'), (str(root/'nexum/assets/skyline-dusk.png'),'nexum/assets'),(str(root/'LICENSE'),'.')],
     binaries=rd_bins+ge_bins,
     hiddenimports=rd_hidden+ge_hidden+['gi.repository.Gtk','gi.repository.Adw','gi.repository.Gdk','cairo','gi._gi_cairo','PIL.GifImagePlugin'],
     hooksconfig={'gi':{'icons':['Adwaita','hicolor'],'languages':['pt_BR','en_US'],'module-versions':{'Gtk':'4.0','Gdk':'4.0'}}})

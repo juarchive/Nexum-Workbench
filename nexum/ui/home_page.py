@@ -15,7 +15,7 @@ class HomePage(Gtk.Overlay):
     def __init__(self, window):
         super().__init__()
         self.add_css_class('workbench-home')
-        artwork = files('nexum').joinpath('assets/skyline-dusk.svg').read_bytes()
+        artwork = files('nexum').joinpath('assets/skyline-dusk.png').read_bytes()
         texture = Gdk.Texture.new_from_bytes(GLib.Bytes.new(artwork))
         landscape = Gtk.Picture(paintable=texture, content_fit=Gtk.ContentFit.COVER)
         landscape.set_can_shrink(True)
